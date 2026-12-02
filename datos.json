@@ -1,5 +1,5 @@
 {
-  "exportado": "2026-11-11T20:05:09.217Z",
+  "exportado": "2026-12-02T22:24:03.791Z",
   "version": "2.0",
   "personas": [
     {
@@ -1205,6 +1205,143 @@
       "fecha": "2026-11-09",
       "medio": "Transferencia",
       "comprobante": "Pago grupal Familia Lorena Riaño"
+    },
+    {
+      "id": 1796057399098,
+      "personaId": 11,
+      "cuotaNum": 5,
+      "valor": 150000,
+      "fecha": "2026-11-30",
+      "medio": "Transferencia",
+      "comprobante": "Pago grupal Familia Saavedra Riaño"
+    },
+    {
+      "id": 1796057399099,
+      "personaId": 12,
+      "cuotaNum": 5,
+      "valor": 150000,
+      "fecha": "2026-11-30",
+      "medio": "Transferencia",
+      "comprobante": "Pago grupal Familia Saavedra Riaño"
+    },
+    {
+      "id": 1796057432700,
+      "personaId": 34,
+      "cuotaNum": 5,
+      "valor": 150000,
+      "fecha": "2026-11-29",
+      "medio": "Transferencia",
+      "comprobante": "Pago grupal Familia Guanumen Ramirez"
+    },
+    {
+      "id": 1796057432701,
+      "personaId": 35,
+      "cuotaNum": 5,
+      "valor": 150000,
+      "fecha": "2026-11-29",
+      "medio": "Transferencia",
+      "comprobante": "Pago grupal Familia Guanumen Ramirez"
+    },
+    {
+      "id": 1796057607902,
+      "personaId": 7,
+      "cuotaNum": 5,
+      "valor": 150000,
+      "fecha": "2026-11-30",
+      "medio": "Transferencia",
+      "comprobante": ""
+    },
+    {
+      "id": 1796249989567,
+      "personaId": 27,
+      "cuotaNum": 4,
+      "valor": 150000,
+      "fecha": "2026-12-01",
+      "medio": "Transferencia",
+      "comprobante": "Pago grupal Familia Guanumen Tinjaca"
+    },
+    {
+      "id": 1796249989568,
+      "personaId": 28,
+      "cuotaNum": 4,
+      "valor": 150000,
+      "fecha": "2026-12-01",
+      "medio": "Transferencia",
+      "comprobante": "Pago grupal Familia Guanumen Tinjaca"
+    },
+    {
+      "id": 1796249989569,
+      "personaId": 29,
+      "cuotaNum": 4,
+      "valor": 150000,
+      "fecha": "2026-12-01",
+      "medio": "Transferencia",
+      "comprobante": "Pago grupal Familia Guanumen Tinjaca"
+    },
+    {
+      "id": 1796250017792,
+      "personaId": 19,
+      "cuotaNum": 5,
+      "valor": 150000,
+      "fecha": "2026-12-01",
+      "medio": "Transferencia",
+      "comprobante": "Pago grupal Familia Leal Huerfano"
+    },
+    {
+      "id": 1796250017793,
+      "personaId": 20,
+      "cuotaNum": 5,
+      "valor": 150000,
+      "fecha": "2026-12-01",
+      "medio": "Transferencia",
+      "comprobante": "Pago grupal Familia Leal Huerfano"
+    },
+    {
+      "id": 1796250084832,
+      "personaId": 16,
+      "cuotaNum": 5,
+      "valor": 150000,
+      "fecha": "2026-12-02",
+      "medio": "Otro",
+      "comprobante": "Pago rápido"
+    }
+  ],
+  "gastos": [
+    {
+      "id": 1795466284695,
+      "fecha": "2026-11-23",
+      "concepto": "Servicio Catering",
+      "proveedor": "Tu evento en fincas",
+      "valor": 3850000,
+      "total": 7410000,
+      "nota": "Abono del 50%"
+    },
+    {
+      "id": 1795466328571,
+      "fecha": "2026-11-23",
+      "concepto": "Impuesto 4x1000 dinero recogido",
+      "proveedor": "Impuesto",
+      "valor": 57200,
+      "total": 57200,
+      "nota": ""
+    },
+    {
+      "id": 1795466609148,
+      "fecha": "2026-10-15",
+      "concepto": "Reserva finca",
+      "proveedor": "Airbnb",
+      "valor": 3070000,
+      "total": 5050000,
+      "nota": "Reserva por medio de airbnb"
+    },
+    {
+      "id": 1795466679119,
+      "fecha": "2026-11-23",
+      "concepto": "Llegada temprano y Salida Tardia",
+      "proveedor": "Airbnb",
+      "valor": 500000,
+      "total": 500000,
+      "nota": "Valor extra para entrar antes y salir después de las horas estipuladas de la finca"
     }
   ]
 }
