@@ -477,6 +477,20 @@ tfoot td { background:#1A3A5C; color:rgba(255,255,255,0.9); padding:12px 14px; f
 .bgx-proy{margin:10px 14px 12px;padding:9px 12px;background:var(--mist);border-radius:8px;font-size:0.74rem;color:var(--navy);text-align:center}
 .bgx-empty{padding:26px 14px;text-align:center;color:#9EB3C8;font-size:0.82rem}
 </style>
+<style>
+#ol-open{display:block;width:calc(100% - 32px);max-width:928px;margin:14px auto 0;justify-content:center}
+#ol-root{display:none;position:fixed;inset:0;z-index:150;background:var(--paper);overflow-y:auto;padding:0 12px 90px}
+.ol-top{position:sticky;top:0;background:var(--paper);padding:10px 0;z-index:2}
+.ol-w{max-width:760px;margin:0 auto}
+.ol-nav{display:flex;gap:5px;overflow-x:auto}
+.ol-nav button,.ol-b{border:1px solid var(--border);background:#fff;border-radius:9px;padding:11px 13px;font:600 .82rem inherit;cursor:pointer;color:var(--navy)}
+.ol-nav .on,.ol-b.on{background:var(--navy);color:#fff}
+.ol-c{background:#fff;border:1px solid var(--border);border-radius:12px;padding:13px;margin-bottom:10px;font-size:.84rem;line-height:1.5}
+.ol-r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:7px}
+.ol-r>.form-input,.ol-r>.form-select{flex:1;min-width:90px;width:auto}
+.ol-bar{height:12px;border-radius:6px;transition:width .5s}
+@media print{body>*:not(#ol-root){display:none!important}#ol-root{position:static}.ol-nav,.ol-b,.btn{display:none!important}}
+</style>
 </head>
 <body>
 
@@ -542,6 +556,7 @@ tfoot td { background:#1A3A5C; color:rgba(255,255,255,0.9); padding:12px 14px; f
   </button>
 </div>
 
+<button id="ol-open" class="btn btn-primary" onclick="ol.open()">Olimpiadas</button>
 <main class="page">
 
   <div class="view-toggle">
@@ -1862,5 +1877,76 @@ setInterval(loadFromGitHub, 5*60*1000); // Re-sync every 5 min
   </div>
 </div>
 
+<div id="ol-root"><div class="ol-w"><div class="ol-top"><div class="ol-r" style="margin:0 0 8px;justify-content:space-between"><b>Olimpiadas Familiares</b><button class="ol-b" onclick="ol.close()">Volver a cuentas</button></div><div class="ol-nav" id="ol-nav"></div></div><div id="ol-v"></div></div></div><script>
+const ol=(()=>{
+const K="reyes2027_olimp",$=i=>document.getElementById(i),E=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),money=n=>"$"+Math.round(n).toLocaleString("es-CO");
+// nombre|reglas|materiales  (materiales separados por coma)
+const G=`Guerra de bombas de agua|Todos se lanzan bombas. Integración, sin puntos.|Bombas pequeñas,Recipientes
+Tiro al blanco con orbes|Por turnos cada equipo dispara a una torre de vasos. Gana quien derribe más.|Pistolas de orbes,Munición de orbes,Vasos,Protección ocular
+Dados LCR con monedas|Con 3 dados se pasan monedas a izquierda, derecha o centro. Grupos mezclados. Gana quien quede con monedas.|Dados LCR,Monedas de chocolate,Recipientes
+Torre de vasos con hilo|Parejas mueven un caucho con cuerdas para armar una pirámide sin tocar los vasos. Un nivel por pareja, 2 rondas por equipo.|Vasos,Cauchos,Cuerdas,Mesas
+Soplar el vaso con globo|Desde extremos de la mesa, inflan y usan el aire para tumbar el vaso rival. A-B, B-C, C-A.|Globos,Vasos,Mesas
+Pasar la bomba gigante|En fila, pasar una bomba grande hasta el final sin caerla ni romperla.|Bombas grandes,Recipientes
+Cómase la salchicha|Salchicha colgada de la cintura; atraparla con la boca sin manos. Relevos.|Salchichas,Cordones
+Cadena humana|El equipo forma una cadena y pone un objeto lo más lejos posible sin cruzar la línea.|Objetos livianos,Cinta,Cinta métrica
+Apagar la vela con plato|Plato en la boca, moverlo para apagar la vela. SUPERVISIÓN de un adulto con el fuego.|Velas,Platos de cartón
+A cocinar el pescado|Soplar con platos para meter pescados de papel en la paila.|Pescados de papel,Platos de cartón,Recipientes
+Atrapa el billete|Agarrar el billete de la mesa con una manita de goma.|Manitas de goma,Billetes de utilería
+Triqui corriendo|Por turnos corren a poner fichas en 3x3. Gana 3 en línea. A-B, B-C, C-A.|Cuadrícula,Fichas
+Atrapa el vaso musical|Bailan alrededor; al parar la música toman un vaso. Quien no, sale.|Vasos,Parlante
+Bombas sin manos|Recoger bombas una a una y sostenerlas entre integrantes sin manos hasta completar la fila. 1 ronda.|Globos medianos,Inflador
+Párate en el lado correcto|Inician en el centro y van a la fila donde esté el objeto. 3 rondas mezcladas.|Objeto,Cinta
+Pasa la prenda|Tomados de la mano pasan una camiseta sin soltarse; solo se le pone al primero.|Camisetas amplias
+Pito serpentina|Pasar un pitillo hasta el final solo con los pitos, sin manos ni dejarlo caer.|Pitos serpentina,Pitillos
+Piñata humana|Un organizador con traje protector y premios pegados; a la señal los recogen. Objeto especial = puntos extra. Cierre.|Dulces,Traje protector,Cinta,Objeto especial
+Pimpón entre rodillas|Caminar con el pimpón entre las rodillas y dejarlo en un vaso, sin manos. Relevos.|Pimpones,Vasos`.split("\n").map(l=>l.split("|"));
+const REU="Recipientes,Mesas,Pistolas de orbes,Protección ocular,Dados LCR,Cuadrícula,Fichas,Parlante,Inflador,Camisetas amplias,Cinta métrica,Objeto,Traje protector,Cuerdas".split(",");
+const nuevo=()=>({teams:[["Equipo A","#d9480f"],["Equipo B","#1c7ed6"],["Equipo C","#2b8a3e"]].map(t=>({n:t[0],c:t[1],m:Array(10).fill(""),cap:0})),games:G.map(()=>({s:"Pendiente",d:"",o:"",p:null,x:[0,0,0]})),
+mats:[...new Set(G.flatMap(g=>g[2].split(",")))].map(n=>({n,need:1,have:0,v:0,t:REU.includes(n)?"Reutilizable":"Consumible",ok:false})),
+prizes:[["Podio 1° (10 personas)",10,5000],["Podio 2° (10 personas)",10,4000],["Podio 3° (10 personas)",10,3000],["Premios durante juegos",20,4000]].map(p=>({n:p[0],q:p[1],v:p[2],to:"",ok:false})),budget:600000,log:[]});
+let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}S=S||nuevo();
+let tab="Resumen",filt="Todos",day="Todos",open=-1;
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){alert("No se pudo guardar. Exporta el respaldo.")}draw()};
+const pts=(g,t)=>(g.p&&g.p[t]?4-g.p[t]:0)+(g.x[t]||0);
+const rank=()=>S.teams.map((t,i)=>({t,i,pts:S.games.reduce((a,g)=>a+pts(g,i),0),ex:S.games.reduce((a,g)=>a+g.x[i],0),w:S.games.filter(g=>g.p&&g.p[i]==1).length})).sort((a,b)=>b.pts-a.pts||b.w-a.w);
+const inp=(v,f,type="text",ph="")=>`<input class="form-input" type="${type}" value="${E(v)}" placeholder="${ph}" onchange="ol.set('${f}',this.value)">`;
+const sel=(v,opts,fn)=>`<select class="form-select" onchange="${fn}">${opts.map(o=>`<option ${o==v?"selected":""}>${o}</option>`).join("")}</select>`;
+const V={
+Resumen(){const r=rank(),done=S.games.filter(g=>g.s=="Completado").length,next=S.games.findIndex(g=>g.s!="Completado"),max=Math.max(1,r[0].pts);
+return `<div class="ol-c"><b>${done} de ${G.length} juegos</b> · ${G.length-done} pendientes · ${S.teams.reduce((a,t)=>a+t.m.filter(Boolean).length,0)} participantes<div class="ol-bar" style="background:var(--navy);width:${done/G.length*100}%"></div>Siguiente: ${next<0?"ninguno":next+1+". "+G[next][0]}</div>
+<div class="ol-c"><b>${r[0].pts==0?"Sin puntos aún":r[0].pts==r[1].pts?"Empate en la punta":(done==G.length?"Campeón: ":"Lidera: ")+E(r[0].t.n)}</b>${r.map(x=>`<div style="margin-top:9px">${1+r.filter(y=>y.pts>x.pts).length}° ${E(x.t.n)} · <b>${x.pts} pts</b> (${x.ex} extra) · ${x.w} ganados<div class="ol-bar" style="background:${x.t.c};width:${x.pts/max*100}%"></div></div>`).join("")}</div>
+<div class="ol-c"><b>Puntos por juego</b>${S.games.map((g,i)=>g.p||g.x.some(Boolean)?`<div>${i+1}. ${G[i][0]}: ${S.teams.map((t,k)=>E(t.n)+" "+pts(g,k)).join(" · ")}</div>`:"").join("")}</div>
+<div class="ol-c"><b>Historial</b>${S.log.slice(-15).reverse().map(l=>`<div>${E(l)}</div>`).join("")}</div>
+<div class="ol-r"><button class="ol-b" onclick="print()">Imprimir</button><button class="ol-b" onclick="ol.exp()">Exportar respaldo</button><button class="ol-b" onclick="ol.$f()">Importar</button><input type="file" id="ol-f" accept=".json" hidden onchange="ol.imp(this)"></div>`},
+Equipos(){const names=(typeof personas!="undefined"?personas:[]).map(p=>p.nombre),all=S.teams.flatMap(t=>t.m).filter(Boolean);
+return `<datalist id="ol-n">${names.filter(n=>!all.includes(n)).map(n=>`<option value="${E(n)}">`).join("")}</datalist>`+S.teams.map((t,i)=>`<div class="ol-c" style="border-top:6px solid ${t.c}"><div class="ol-r">${inp(t.n,`teams.${i}.n`)}<input type="color" value="${t.c}" onchange="ol.set('teams.${i}.c',this.value)"></div><b>${t.m.filter(Boolean).length} de 10</b> · marca el capitán${t.m.map((m,j)=>`<div class="ol-r"><input type="radio" name="c${i}" ${t.cap==j?"checked":""} onchange="ol.set('teams.${i}.cap',${j})"><input class="form-input" list="ol-n" value="${E(m)}" placeholder="Integrante ${j+1}" onchange="ol.member(${i},${j},this.value)"></div>`).join("")}</div>`).join("")},
+Juegos(){return `<div class="ol-r" style="margin-bottom:9px">${sel(filt,["Todos","Pendiente","En preparación","En curso","Completado"],"ol.f(this.value)")}${sel(day,["Todos","Día 1","Día 2"],"ol.day(this.value)")}</div>`+G.map((g,i)=>{const s=S.games[i];if(filt!="Todos"&&s.s!=filt||day!="Todos"&&s.d!=day)return"";
+const win=s.p?S.teams.filter((t,k)=>s.p[k]==1).map(t=>E(t.n)).join(", "):"";
+return `<div class="ol-c"><div onclick="ol.tg(${i})" style="cursor:pointer"><b>${i+1}. ${g[0]}</b><br>${s.s}${s.d?" · "+s.d:""}${win?" · Ganó "+win:""}</div>${open!=i?"":`<p>${g[1]}</p><p><b>Materiales:</b> ${g[2].replace(/,/g,", ")}</p>
+<div class="ol-r">${sel(s.s,["Pendiente","En preparación","En curso","Completado"],`ol.set('games.${i}.s',this.value)`)}${sel(s.d||"Sin día",["Sin día","Día 1","Día 2"],`ol.set('games.${i}.d',this.value=='Sin día'?'':this.value)`)}</div><div class="ol-r">${inp(s.o,`games.${i}.o`,"text","Observaciones / desempate")}</div>
+${i==0?`<div class="ol-r"><button class="ol-b" onclick="ol.set('games.0.s','Completado')">Marcar completado</button></div>`:`${i==4||i==11?[[0,1],[1,2],[2,0]].map((m,n)=>`<div class="ol-r">Gana: <select class="form-select" id="ol-m${n}" onchange="ol.match()"><option value="">—</option>${m.map(k=>`<option value="${k}">${E(S.teams[k].n)}</option>`).join("")}</select></div>`).join(""):""}
+${S.teams.map((t,k)=>`<div class="ol-r"><span style="width:110px;color:${t.c};font-weight:700">${E(t.n)}</span><select class="form-select" id="ol-p${k}">${["Sin puesto","1° (3 pts)","2° (2 pts)","3° (1 pt)"].map((o,v)=>`<option value="${v}" ${s.p&&s.p[k]==v?"selected":""}>${o}</option>`).join("")}</select>${i==17?`<input class="form-input" type="number" min="0" id="ol-x${k}" value="${s.x[k]||""}" placeholder="Extra">`:""}</div>`).join("")}
+<div class="ol-r"><button class="ol-b on" onclick="ol.res(${i})">${s.p?"Corregir resultado":"Guardar resultado"}</button>${s.p?`<button class="ol-b" onclick="ol.del(${i})">Borrar</button>`:""}</div>`}`}</div>`}).join("")},
+Materiales(){const p=S.mats.filter(m=>!m.ok&&m.need>m.have);return `<div class="ol-c"><b>${p.length} pendientes:</b> ${p.map(m=>E(m.n)).join(", ")}</div>`+S.mats.map((m,i)=>`<div class="ol-c"><label><input type="checkbox" ${m.ok?"checked":""} onchange="ol.set('mats.${i}.ok',this.checked)"> <b>${E(m.n)}</b></label> · ${m.ok?(m.have>=m.need?"Disponible":"Comprado"):m.have>=m.need?"Disponible":"Pendiente: "+(m.need-m.have)}<br><small>Juegos: ${G.map((g,k)=>g[2].split(",").includes(m.n)?k+1:0).filter(Boolean).join(", ")||"—"}</small><div class="ol-r">Necesito ${inp(m.need,`mats.${i}.need`,"number")} Tengo ${inp(m.have,`mats.${i}.have`,"number")}</div><div class="ol-r">$ unidad ${inp(m.v,`mats.${i}.v`,"number")}${sel(m.t,["Reutilizable","Consumible","Prestado","Por comprar"],`ol.set('mats.${i}.t',this.value)`)}</div></div>`).join("")+`<button class="ol-b" onclick="ol.add('mats')">Agregar material</button>`},
+Premios(){const mat=S.mats.filter(m=>m.ok&&m.t!="Prestado").reduce((a,m)=>a+m.v*Math.max(m.need-m.have,0),0),pr=S.prizes.reduce((a,p)=>a+p.q*p.v,0),d=S.budget-mat-pr;
+return `<div class="ol-c">Presupuesto ${inp(S.budget,"budget","number")}Materiales comprados: <b>${money(mat)}</b><br>Premios: <b>${money(pr)}</b><br>Disponible: <b style="color:${d<0?"var(--red)":"var(--green)"}">${money(d)}</b></div>`+S.prizes.map((p,i)=>`<div class="ol-c"><div class="ol-r">${inp(p.n,`prizes.${i}.n`,"text","Premio")}</div><div class="ol-r">Cant. ${inp(p.q,`prizes.${i}.q`,"number")} Valor ${inp(p.v,`prizes.${i}.v`,"number")}</div><div class="ol-r">${inp(p.to,`prizes.${i}.to`,"text","Para quién / juego")}<label><input type="checkbox" ${p.ok?"checked":""} onchange="ol.set('prizes.${i}.ok',this.checked)"> Entregado</label><button class="ol-b" onclick="ol.rm(${i})">Quitar</button></div></div>`).join("")+`<button class="ol-b" onclick="ol.add('prizes')">Agregar premio</button>`}};
+function draw(){const r=$("ol-root"),y=r.scrollTop;$("ol-nav").innerHTML=Object.keys(V).map(n=>`<button class="${n==tab?"on":""}" onclick="ol.go('${n}')">${n}</button>`).join("");$("ol-v").innerHTML=V[tab]();r.scrollTop=y}
+const log=t=>S.log.push(new Date().toLocaleString("es-CO")+" · "+t);
+return{
+open(){if(!authed&&prompt("Contraseña de organizador")!==getPassword())return;$("ol-root").style.display="block";draw()},
+close(){$("ol-root").style.display="none"},go(n){tab=n;draw();$("ol-root").scrollTop=0},f(v){filt=v;draw()},day(v){day=v;draw()},tg(i){open=open==i?-1:i;draw()},
+set(path,v){const k=path.split("."),l=k.pop(),o=k.reduce((a,x)=>a[x],S);o[l]=typeof o[l]=="number"?Math.max(0,+v||0):v;save()},
+member(i,j,v){v=v.trim();if(v&&S.teams.some((t,a)=>t.m.some((m,b)=>m.toLowerCase()==v.toLowerCase()&&(a!=i||b!=j)))){alert(v+" ya está en un equipo.");return draw()}S.teams[i].m[j]=v;save()},
+match(){const w=[0,0,0];[0,1,2].forEach(n=>{const v=$("ol-m"+n).value;if(v!=="")w[v]++});w.forEach((n,k)=>$("ol-p"+k).value=1+w.filter(x=>x>n).length)},
+res(i){const p=[0,1,2].map(k=>+$("ol-p"+k).value),x=[0,1,2].map(k=>i==17?Math.max(0,+$("ol-x"+k).value||0):0),g=S.games[i];if(!p.some(Boolean)&&!x.some(Boolean))return alert("Elige al menos un puesto.");if(g.p&&!confirm("Ya hay un resultado. ¿Reemplazarlo?"))return;g.p=p;g.x=x;g.s="Completado";log(G[i][0]+": "+S.teams.map((t,k)=>t.n+" "+pts(g,k)+(x[k]?" ("+x[k]+" extra)":"")).join(", "));save()},
+del(i){if(!confirm("¿Borrar este resultado?"))return;Object.assign(S.games[i],{p:null,x:[0,0,0],s:"Pendiente"});log("Borrado: "+G[i][0]);save()},
+add(t){const n=prompt("Nombre");if(!n)return;S[t].push(t=="mats"?{n:n.replace(/,/g," "),need:1,have:0,v:0,t:"Por comprar",ok:false}:{n,q:1,v:0,to:"",ok:false});save()},
+rm(i){if(confirm("¿Quitar este premio?")){S.prizes.splice(i,1);save()}},
+exp(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));a.download="olimpiadas_respaldo.json";a.click()},
+$f(){$("ol-f").click()},
+imp(el){const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d.teams.length!=3||d.games.length!=G.length||!d.mats||!d.prizes)throw 0;if(confirm("¿Reemplazar los datos de olimpiadas?")){S=d;save()}}catch(e){alert("Ese archivo no es un respaldo de olimpiadas.")}};r.readAsText(f)},
+state:()=>S}})();
+if("serviceWorker" in navigator&&location.protocol=="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
 </body>
 </html>
