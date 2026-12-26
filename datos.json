@@ -1,5 +1,5 @@
 {
-  "exportado": "2026-12-02T22:24:03.791Z",
+  "exportado": "2026-12-26T12:17:35.928Z",
   "version": "2.0",
   "personas": [
     {
@@ -202,6 +202,41 @@
       "id": 40,
       "nombre": "Leonardo Riaño",
       "nucleo": "Familia Riaño Rojas",
+      "tipo": "paga",
+      "nota": ""
+    },
+    {
+      "id": 41,
+      "nombre": "Álvaro Riaño",
+      "nucleo": "Familia Álvaro Riaño",
+      "tipo": "paga",
+      "nota": ""
+    },
+    {
+      "id": 42,
+      "nombre": "John Riaño",
+      "nucleo": "Familia John Riaño",
+      "tipo": "paga",
+      "nota": ""
+    },
+    {
+      "id": 43,
+      "nombre": "Joel Riaño",
+      "nucleo": "Familia John Riaño",
+      "tipo": "paga",
+      "nota": ""
+    },
+    {
+      "id": 44,
+      "nombre": "Hernando Tinjaca",
+      "nucleo": "Familia Guanumen Tinjaca",
+      "tipo": "paga",
+      "nota": ""
+    },
+    {
+      "id": 45,
+      "nombre": "Gladys Tinjaca",
+      "nucleo": "Familia Guanumen Tinjaca",
       "tipo": "paga",
       "nota": ""
     }
@@ -1252,33 +1287,6 @@
       "comprobante": ""
     },
     {
-      "id": 1796249989567,
-      "personaId": 27,
-      "cuotaNum": 4,
-      "valor": 150000,
-      "fecha": "2026-12-01",
-      "medio": "Transferencia",
-      "comprobante": "Pago grupal Familia Guanumen Tinjaca"
-    },
-    {
-      "id": 1796249989568,
-      "personaId": 28,
-      "cuotaNum": 4,
-      "valor": 150000,
-      "fecha": "2026-12-01",
-      "medio": "Transferencia",
-      "comprobante": "Pago grupal Familia Guanumen Tinjaca"
-    },
-    {
-      "id": 1796249989569,
-      "personaId": 29,
-      "cuotaNum": 4,
-      "valor": 150000,
-      "fecha": "2026-12-01",
-      "medio": "Transferencia",
-      "comprobante": "Pago grupal Familia Guanumen Tinjaca"
-    },
-    {
       "id": 1796250017792,
       "personaId": 19,
       "cuotaNum": 5,
@@ -1304,6 +1312,240 @@
       "fecha": "2026-12-02",
       "medio": "Otro",
       "comprobante": "Pago rápido"
+    },
+    {
+      "id": 1796614592515,
+      "personaId": 4,
+      "cuotaNum": 5,
+      "valor": 150000,
+      "fecha": "2026-12-07",
+      "medio": "Otro",
+      "comprobante": "Pago rápido"
+    },
+    {
+      "id": 1796614597562,
+      "personaId": 6,
+      "cuotaNum": 5,
+      "valor": 150000,
+      "fecha": "2026-12-07",
+      "medio": "Otro",
+      "comprobante": "Pago rápido"
+    },
+    {
+      "id": 1797432473560,
+      "personaId": 23,
+      "cuotaNum": 5,
+      "valor": 150000,
+      "fecha": "2026-12-08",
+      "medio": "Transferencia",
+      "comprobante": "Pago grupal Familia Huerfano Jimenez"
+    },
+    {
+      "id": 1797432473561,
+      "personaId": 24,
+      "cuotaNum": 5,
+      "valor": 150000,
+      "fecha": "2026-12-08",
+      "medio": "Transferencia",
+      "comprobante": "Pago grupal Familia Huerfano Jimenez"
+    },
+    {
+      "id": 1797432473562,
+      "personaId": 25,
+      "cuotaNum": 5,
+      "valor": 150000,
+      "fecha": "2026-12-08",
+      "medio": "Transferencia",
+      "comprobante": "Pago grupal Familia Huerfano Jimenez"
+    },
+    {
+      "id": 1797776166372,
+      "personaId": 37,
+      "cuotaNum": 5,
+      "valor": 150000,
+      "fecha": "2026-12-19",
+      "medio": "Transferencia",
+      "comprobante": "Pago grupal Familia Angela Riaño"
+    },
+    {
+      "id": 1797776166373,
+      "personaId": 38,
+      "cuotaNum": 5,
+      "valor": 150000,
+      "fecha": "2026-12-19",
+      "medio": "Transferencia",
+      "comprobante": "Pago grupal Familia Angela Riaño"
+    },
+    {
+      "id": 1797776214458,
+      "personaId": 15,
+      "cuotaNum": 5,
+      "valor": 150000,
+      "fecha": "2026-12-20",
+      "medio": "Otro",
+      "comprobante": "Pago rápido"
+    },
+    {
+      "id": 1798226333570,
+      "personaId": 41,
+      "cuotaNum": 1,
+      "valor": 100000,
+      "fecha": "2026-12-25",
+      "medio": "Otro",
+      "comprobante": "Pago rápido"
+    },
+    {
+      "id": 1798226344886,
+      "personaId": 41,
+      "cuotaNum": 2,
+      "valor": 100000,
+      "fecha": "2026-12-25",
+      "medio": "Otro",
+      "comprobante": "Pago rápido"
+    },
+    {
+      "id": 1798226350251,
+      "personaId": 41,
+      "cuotaNum": 3,
+      "valor": 100000,
+      "fecha": "2026-12-25",
+      "medio": "Otro",
+      "comprobante": "Pago rápido"
+    },
+    {
+      "id": 1798226367531,
+      "personaId": 41,
+      "cuotaNum": 4,
+      "valor": 100000,
+      "fecha": "2026-12-25",
+      "medio": "Otro",
+      "comprobante": "Pago rápido"
+    },
+    {
+      "id": 1798226371831,
+      "personaId": 41,
+      "cuotaNum": 5,
+      "valor": 150000,
+      "fecha": "2026-12-25",
+      "medio": "Otro",
+      "comprobante": "Pago rápido"
+    },
+    {
+      "id": 1798226402814,
+      "personaId": 42,
+      "cuotaNum": 1,
+      "valor": 100000,
+      "fecha": "2026-12-25",
+      "medio": "Otro",
+      "comprobante": "Pago rápido"
+    },
+    {
+      "id": 1798226407476,
+      "personaId": 42,
+      "cuotaNum": 2,
+      "valor": 100000,
+      "fecha": "2026-12-25",
+      "medio": "Otro",
+      "comprobante": "Pago rápido"
+    },
+    {
+      "id": 1798226411559,
+      "personaId": 42,
+      "cuotaNum": 3,
+      "valor": 100000,
+      "fecha": "2026-12-25",
+      "medio": "Otro",
+      "comprobante": "Pago rápido"
+    },
+    {
+      "id": 1798226416742,
+      "personaId": 42,
+      "cuotaNum": 4,
+      "valor": 100000,
+      "fecha": "2026-12-25",
+      "medio": "Otro",
+      "comprobante": "Pago rápido"
+    },
+    {
+      "id": 1798226420543,
+      "personaId": 42,
+      "cuotaNum": 5,
+      "valor": 150000,
+      "fecha": "2026-12-25",
+      "medio": "Otro",
+      "comprobante": "Pago rápido"
+    },
+    {
+      "id": 1798226424691,
+      "personaId": 43,
+      "cuotaNum": 1,
+      "valor": 100000,
+      "fecha": "2026-12-25",
+      "medio": "Otro",
+      "comprobante": "Pago rápido"
+    },
+    {
+      "id": 1798226429143,
+      "personaId": 43,
+      "cuotaNum": 2,
+      "valor": 100000,
+      "fecha": "2026-12-25",
+      "medio": "Otro",
+      "comprobante": "Pago rápido"
+    },
+    {
+      "id": 1798226434664,
+      "personaId": 43,
+      "cuotaNum": 3,
+      "valor": 100000,
+      "fecha": "2026-12-25",
+      "medio": "Otro",
+      "comprobante": "Pago rápido"
+    },
+    {
+      "id": 1798226438394,
+      "personaId": 43,
+      "cuotaNum": 4,
+      "valor": 100000,
+      "fecha": "2026-12-25",
+      "medio": "Otro",
+      "comprobante": "Pago rápido"
+    },
+    {
+      "id": 1798226442532,
+      "personaId": 43,
+      "cuotaNum": 5,
+      "valor": 150000,
+      "fecha": "2026-12-25",
+      "medio": "Otro",
+      "comprobante": "Pago rápido"
+    },
+    {
+      "id": 1798226528853,
+      "personaId": 27,
+      "cuotaNum": 5,
+      "valor": 150000,
+      "fecha": "2026-12-25",
+      "medio": "Otro",
+      "comprobante": "Pago rápido"
+    },
+    {
+      "id": 1798226537321,
+      "personaId": 28,
+      "cuotaNum": 5,
+      "valor": 150000,
+      "fecha": "2026-12-25",
+      "medio": "Otro",
+      "comprobante": "Pago rápido"
+    },
+    {
+      "id": 1798226548519,
+      "personaId": 29,
+      "cuotaNum": 5,
+      "valor": 150000,
+      "fecha": "2026-12-25",
+      "medio": "Otro",
+      "comprobante": "Pago rápido"
     }
   ],
   "gastos": [
@@ -1313,7 +1555,7 @@
       "concepto": "Servicio Catering",
       "proveedor": "Tu evento en fincas",
       "valor": 3850000,
-      "total": 7410000,
+      "total": 8680000,
       "nota": "Abono del 50%"
     },
     {
@@ -1321,8 +1563,8 @@
       "fecha": "2026-11-23",
       "concepto": "Impuesto 4x1000 dinero recogido",
       "proveedor": "Impuesto",
-      "valor": 57200,
-      "total": 57200,
+      "valor": 68200,
+      "total": 68200,
       "nota": ""
     },
     {
@@ -1331,7 +1573,7 @@
       "concepto": "Reserva finca",
       "proveedor": "Airbnb",
       "valor": 3070000,
-      "total": 5050000,
+      "total": 5950000,
       "nota": "Reserva por medio de airbnb"
     },
     {
